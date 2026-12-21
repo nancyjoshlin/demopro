@@ -27,7 +27,7 @@ jobs:
           context: ./cloudnova-automatic-cicd/cloudnova-automatic-cicd
           file: ./cloudnova-automatic-cicd/cloudnova-automatic-cicd/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/cloudnova-app:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/clouddevops:latest
 
   deploy:
     needs: build-and-push
@@ -41,7 +41,7 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/cloudnova-app:latest
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/clouddevops:latest
             docker stop cloudnova || true
             docker rm cloudnova || true
-            docker run -d --name cloudnova --restart unless-stopped -p 5000:5000 ${{ secrets.DOCKERHUB_USERNAME }}/cloudnova-app:latest
+            docker run -d --name cloudnova --restart unless-stopped -p 5000:5000 ${{ secrets.DOCKERHUB_USERNAME }}/clouddevops:latest
