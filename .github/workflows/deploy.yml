@@ -24,7 +24,8 @@ jobs:
       - name: Build and Push Image
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./cloudnova-automatic-cicd/cloudnova-automatic-cicd
+          file: ./cloudnova-automatic-cicd/cloudnova-automatic-cicd/Dockerfile
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/cloudnova-app:latest
 
